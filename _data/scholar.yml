@@ -2,7 +2,7 @@
 # Do not edit by hand: changes are overwritten on the next run.
 # To fix a link or add a paper, edit _data/publications_extra.yml instead.
 source: Google Scholar
-updated: '2026-12-04'
+updated: '2026-12-05'
 metrics:
   citations: 10
   h_index: 2
@@ -19,50 +19,58 @@ citations_per_year:
 publications:
 - title: 'ETHER: An Efficient Tool for Monte Carlo Simulations of Magnetic Systems'
   authors: MK Sharma
-  venue: arXiv preprint arXiv:2603.07569
+  venue: arXiv preprint arXiv:2603.07569 , 2026
   year: 2026
   citations: 0
   url: https://arxiv.org/abs/2603.07569
+  scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Tr4-ZjwAAAAJ&pagesize=100&citation_for_view=Tr4-ZjwAAAAJ:Se3iqnhoufwC
 - title: Studies on multiferroics with weak magnetoelectric coupling using Greens function method
   authors: P Balasubramanian, M Sharma, K Vikram
   venue: 'Physica B: Condensed Matter 724, 418166'
   year: 2026
   citations: 0
   url: https://doi.org/10.1016/j.physb.2025.418166
+  scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Tr4-ZjwAAAAJ&pagesize=100&citation_for_view=Tr4-ZjwAAAAJ:roLk4NBRz8UC
   note: Joint first author
 - title: Orbitally driven spin reorientation in Mn-doped YBaCuFeO5
   authors: M Sharma, T Maitra
-  venue: Journal of Physics and Chemistry of Solids 181, 111494
+  venue: Journal of Physics and Chemistry of Solids 181, 111494 , 2023
   year: 2023
   citations: 5
   url: https://doi.org/10.1016/j.jpcs.2023.111494
+  scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Tr4-ZjwAAAAJ&pagesize=100&citation_for_view=Tr4-ZjwAAAAJ:qjMakFHDy7sC
 - title: 'Magnetic Transition in LaVO3/LaTiO3 superlattice: A DFT+MC study'
   authors: M Sharma, T Maitra
   venue: Proceedings of the 65th DAE Solid State Physics Symposium 55, 819-820 (2021); arXiv:2205.03576
   year: 2022
   citations: 0
   url: https://arxiv.org/abs/2205.03576
+  scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Tr4-ZjwAAAAJ&pagesize=100&citation_for_view=Tr4-ZjwAAAAJ:9yKSN-GCB0IC
 - title: 'Role of anisotropic exchange and site disorder in YBaCuFeO5: A Monte-Carlo study'
   authors: M Sharma, T Maitra
-  venue: APS March Meeting Abstracts 2022, G00.278
+  venue: APS March Meeting Abstracts 2022, G00. 278 , 2022
   year: 2022
   citations: 0
   url: ''
+  scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Tr4-ZjwAAAAJ&pagesize=100&citation_for_view=Tr4-ZjwAAAAJ:u5HHmVD_uO8C
 - title: 'Spin reorientation in CoV2O4 thin film: A first principles study'
   authors: M Sharma, J Krishna, T Maitra
-  venue: Computational Materials Science 212, 111603
+  venue: Computational Materials Science 212, 111603 , 2022
   year: 2022
   citations: 3
   url: https://doi.org/10.1016/j.commatsci.2022.111603
+  scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Tr4-ZjwAAAAJ&pagesize=100&citation_for_view=Tr4-ZjwAAAAJ:2osOgNQ5qMEC
 - title: Spin reorientation in CoV2O4 thin film from first principles calculation
   authors: M Sharma, T Maitra
-  venue: APS March Meeting Abstracts 2021, U71.060
+  venue: APS March Meeting Abstracts 2021, U71. 060 , 2021
   year: 2021
   citations: 0
   url: ''
+  scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Tr4-ZjwAAAAJ&pagesize=100&citation_for_view=Tr4-ZjwAAAAJ:d1gkVwhDpl0C
 - title: 'Anisotropic thermoelectric properties of EuCd2As2: An ab-initio study'
   authors: J Krishna, M Sharma, T Maitra
-  venue: arXiv preprint arXiv:1907.13446
+  venue: arXiv preprint arXiv:1907.13446 , 2019
   year: 2019
   citations: 2
   url: https://arxiv.org/abs/1907.13446
+  scholar_url: https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Tr4-ZjwAAAAJ&pagesize=100&citation_for_view=Tr4-ZjwAAAAJ:u-x6o8ySG0sC
