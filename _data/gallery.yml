@@ -1,0 +1,12 @@
+# Gallery captions (optional).
+# 1. Put a photo in the folder  assets/gallery/   (jpg, jpeg, png, webp or gif).
+# 2. Add a caption here. The file name must match exactly.
+# 3. Commit. The site rebuilds and the photo appears within a few minutes.
+# A photo without an entry here still appears, just without a caption.
+# Photos are shown newest first by "date" (photos without a date go last).
+#
+# Example:
+# - file: conference-2025.jpg
+#   caption: Presenting ETHER at a workshop in Berlin
+#   date: 2025-06-12
+[]

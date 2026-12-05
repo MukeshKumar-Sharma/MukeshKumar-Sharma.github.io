@@ -1,0 +1,30 @@
+# Manual corrections for the Publications page. This file is never overwritten.
+# The weekly update reads it and applies it on top of the Google Scholar data.
+
+# overrides: change fields of a paper that Scholar lists.
+#   match: a piece of the paper's title (case and punctuation are ignored)
+#   then any of: url, pdf, note, title, venue, year, authors
+overrides:
+  - match: Orbitally driven spin reorientation
+    url: https://doi.org/10.1016/j.jpcs.2023.111494
+  - match: Spin reorientation in CoV2O4 thin film A first
+    url: https://doi.org/10.1016/j.commatsci.2022.111603
+  - match: multiferroics with weak magnetoelectric coupling
+    url: https://doi.org/10.1016/j.physb.2025.418166
+    venue: "Physica B: Condensed Matter 724, 418166"
+    year: 2026
+    note: "Joint first author"
+  - match: Magnetic Transition in
+    title: "Magnetic Transition in LaVO3/LaTiO3 superlattice: A DFT+MC study"
+    venue: "Proceedings of the 65th DAE Solid State Physics Symposium 55, 819-820 (2021); arXiv:2205.03576"
+    url: https://arxiv.org/abs/2205.03576
+  - match: Anisotropic thermoelectric properties of EuCd
+    title: "Anisotropic thermoelectric properties of EuCd2As2: An ab-initio study"
+
+# additional: papers that are not on Google Scholar (yet). Copy the block below.
+additional: []
+#  - title: "Non-collinear magnetism in cubic and orthorhombic phase of CoV2O4: A DFT+Monte Carlo study"
+#    authors: M Sharma, T Maitra
+#    venue: To be submitted
+#    year: 2026
+#    url: ""

@@ -1,0 +1,38 @@
+# ---------------------------------------------------------------
+# Site settings. Edit these values to change what the site shows.
+# ---------------------------------------------------------------
+title: Dr. Mukesh Kumar Sharma
+tagline: Computational Condensed Matter Physicist
+description: Personal academic website of Dr. Mukesh Kumar Sharma, computational condensed matter physicist.
+url: "https://mukeshkumar-sharma.github.io"
+baseurl: ""
+
+author:
+  name: Dr. Mukesh Kumar Sharma
+  photo: /assets/img/profile.jpg
+  location: Munich, Germany
+  emails:
+    - Sharma.MukeshKumar@protonmail.com
+    - msharma1@ph.iitr.ac.in
+  github: mukkelian
+  linkedin: mukelian
+  orcid: 0000-0002-0627-9503
+  scholar: Tr4-ZjwAAAAJ
+
+# Menu, in order. Remove a line to hide a page from the menu.
+nav:
+  - { title: About me, url: / }
+  - { title: Publications, url: /publications/ }
+  - { title: Research Activity, url: /research/ }
+  - { title: My Git, url: /git/ }
+  - { title: Gallery, url: /gallery/ }
+  - { title: Contact, url: /contact/ }
+
+markdown: kramdown
+exclude:
+  - README.md
+  - EDITING.md
+  - scripts/
+  - Gemfile
+  - Gemfile.lock
+  - vendor/

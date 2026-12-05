@@ -1,0 +1,46 @@
+# Research Activity timeline (newest first).
+# To add a stage: copy one block, change the text, and keep the indentation.
+- when: Nov 2023 – Dec 2025
+  title: Postdoctoral Researcher
+  where: Max-Born-Institut für Nichtlineare Optik und Kurzzeitspektroskopie, Berlin, Germany
+  group: Theory of Dynamics in Quantum Materials, Prof. Sangeeta Sharma (with Prof. J. K. Dewhurst, MPI of Microstructure Physics, Halle)
+  points:
+    - Developed NLIME, an FFT-based solver for the nonlinear Maxwell equations in reciprocal space, to model light–matter interaction in nano- to micrometre-scale optical devices.
+    - Fed response functions (current density, permittivity) from time-dependent DFT (ELK code) directly into the Maxwell solver.
+    - Reproduced classical optics experiments with NLIME, including diffraction, Young's double-slit interference and lensing.
+    - Added OpenMP parallelisation to NLIME, improving multi-core performance on one HPC node by 90%.
+    - Ran TDDFT calculations of optical properties, including excitonic features.
+    - Applied deep neural networks (PyTorch) to predict optical properties of materials.
+    - Set up and administered the group's 16-node HPC cluster (Linux, Ethernet/InfiniBand, BeeGFS, IPMI), raising group throughput by 25% and cutting queue waiting time by 34%.
+
+- when: Jul 2017 – Sep 2023
+  title: PhD in Computational Condensed Matter Physics
+  where: Indian Institute of Technology Roorkee, India
+  group: Supervisor Prof. Tulika Maitra
+  thesis: Density Functional Theory and Monte Carlo Studies of Magnetic and Multiferroic Materials
+  points:
+    - Studied strongly correlated oxides, multiferroics, heterostructures and 2D materials, focusing on spin exchange, orbital states, magnetic frustration, crystal-field effects and spin-orbit coupling.
+    - "Mn-doped YBaCuFeO5: showed with GGA+U+SOC that Mn doping changes the Cu orbital occupation and turns the inter-bilayer Cu–Mn exchange ferromagnetic, rotating the spins toward the c axis as seen in experiment."
+    - "CoV2O4 thin films: explained the observed in-plane spin reorientation through the orthorhombic structure and competing, frustrated exchange interactions that create a non-collinear state."
+    - "LaVO3/LaTiO3 superlattice: combined DFT exchange constants with Monte Carlo simulations to show how interfacial Ti–V coupling merges two magnetic transitions into one at a higher temperature."
+    - "Multiferroics with weak magnetoelectric coupling: double-time Green's function study showing how the coupling pulls the magnetic and ferroelectric ordering temperatures together."
+    - "EuCd2As2: DFT and Boltzmann-transport prediction of a strongly anisotropic thermoelectric response."
+    - Lead developer of ETHER, an open-source Fortran Monte Carlo package (MPI + OpenMP) linking first-principles exchange parameters to finite-temperature magnetism.
+    - Used VASP, Quantum ESPRESSO, WIEN2k, SIESTA and ELK; wrote Python tools for DFT post-processing; maintained the group's Linux workstations.
+
+- when: Jul 2016 – Dec 2016
+  title: Research Assistant
+  where: Indian Institute of Technology Bhubaneswar, India
+  group: Group of Prof. Saroj Nayak
+  points:
+    - Studied supercapacitors charged by solar panels.
+    - Designed fast-charging experimental circuits and circuit models.
+    - Compared series, parallel and hybrid configurations for charge and discharge efficiency.
+
+- when: Jul 2014 – May 2016
+  title: MSc in Physics
+  where: Indian Institute of Technology Bhubaneswar, India
+  points:
+    - "Dissertation part 1, battery anodes: ab-initio (Gaussian) study of how aluminium-cluster size changes the redox potential, aiming at batteries with higher energy density."
+    - "Dissertation part 2, hybrid energy storage: modelling of battery–supercapacitor hybrids for higher power and energy density, with an experimental set-up."
+    - First research with DFT, VASP and Gaussian. Programming in Fortran, Python and MATLAB on Linux/HPC systems.
