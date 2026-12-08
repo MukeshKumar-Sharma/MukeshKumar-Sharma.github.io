@@ -8,11 +8,7 @@ title: About me
     <h1>{{ site.author.name }}</h1>
     <p class="role">{{ site.tagline }} · {{ site.author.location }}</p>
     <div class="pill-links">
-      <a href="https://orcid.org/{{ site.author.orcid }}">ORCID</a>
-      <a href="https://scholar.google.com/citations?user={{ site.author.scholar }}">Google Scholar</a>
-      <a href="https://github.com/{{ site.author.github }}">GitHub</a>
-      <a href="https://linkedin.com/in/{{ site.author.linkedin }}">LinkedIn</a>
-      <a href="mailto:{{ site.author.emails[0] }}">Email</a>
+      {% include profile_links.html %}
     </div>
   </div>
 </section>

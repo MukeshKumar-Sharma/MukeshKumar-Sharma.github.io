@@ -1,0 +1,2 @@
+{%- include link_items.html -%}
+{%- for l in link_labels -%}<a href="{{ link_urls[forloop.index0] }}">{{ l }}</a>{% unless forloop.last %} {% endunless %}{%- endfor -%}

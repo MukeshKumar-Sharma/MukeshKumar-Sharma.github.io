@@ -3,7 +3,7 @@ layout: default
 title: Research Activity
 permalink: /research/
 ---
-<p class="muted">From my MSc to my postdoctoral research, newest first. The text lives in <code>_data/research.yml</code>.</p>
+<p class="muted">From my MSc to my postdoctoral research, newest first.</p>
 
 <ul class="timeline">
 {% for r in site.data.research %}

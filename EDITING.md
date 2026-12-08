@@ -10,10 +10,11 @@ The site rebuilds automatically and is live within 2–3 minutes.
 | I want to change… | Edit this file |
 |---|---|
 | About me text, skills, education | `index.md` (plain Markdown) |
-| Name, tagline, emails, ORCID, Scholar ID, menu | `_config.yml` |
+| Name, tagline, location, menu | `_config.yml` |
+| ORCID, Google Scholar, Scopus, GitHub, LinkedIn, Email links | `_data/links.yml` (write `None` to hide one) |
 | Research Activity timeline | `_data/research.yml` |
 | A publication's link, PDF or a paper missing from Scholar | `_data/publications_extra.yml` |
-| Hide a repository from "My Git" | `_data/repos_hidden.yml` |
+| Hide a repository from "My Gits" | `_data/repos_hidden.yml` |
 | Contact page text | `contact.md` |
 | Profile photo | replace `assets/img/profile.jpg` (keep it about 400×400 px) |
 | Colours and fonts | `assets/css/style.css` |
@@ -37,9 +38,10 @@ The site rebuilds automatically and is live within 2–3 minutes.
 citations per year) and your public GitHub repositories, and commits the result to
 `_data/scholar.yml` and `_data/repos.yml`. Don't edit those two files by hand.
 
-Google Scholar sometimes blocks automated requests from GitHub's servers. When that happens the
-script uses OpenAlex (looked up by your ORCID) instead, and if that also fails it keeps the last
-good data, so the page never breaks. The Publications page says which source was used and when.
+The list comes **only** from your Google Scholar profile. Google sometimes blocks automated
+requests from GitHub's servers; when that happens the update is skipped and the page keeps the
+last correct list (the date under the chart shows when it last succeeded). To hide a paper,
+add part of its title under `exclude:` in `_data/publications_extra.yml`.
 
 ## One-time setup on GitHub
 
@@ -49,7 +51,7 @@ good data, so the page never breaks. The Publications page says which source was
 3. Go to **Actions → Build and deploy site → Run workflow** once.
 4. Visit <https://mukeshkumar-sharma.github.io>.
 
-The My Git page still lists the repositories of your personal account `mukkelian`
+The My Gits page still lists the repositories of your personal account `mukkelian`
 (set by `github:` in `_config.yml`).
 
 ## Preview on your own computer (optional)
@@ -60,3 +62,22 @@ bundle exec jekyll serve      # then open http://localhost:4000
 pip install requests beautifulsoup4 pyyaml
 python scripts/update_data.py # refresh publications and repos locally
 ```
+
+## Reuse this website for yourself
+
+Anyone may reuse this template for their own site (the content itself, including photos, may not
+be used for AI/ML training; see README.md).
+
+All your profile links live in one file, `_data/links.yml`: ORCID, Google Scholar, Scopus, GitHub,
+LinkedIn and Email. Put your own link in each line, or write `None` for any you don't have; that link
+is then hidden everywhere on the site.
+
+The Publications page needs only your Google Scholar profile link (`google_scholar`). Every Scholar
+profile has its own unique ID, so the page lists exactly the papers of that profile and nothing else,
+and the update checks that the page it receives belongs to that ID. The "My Gits" page lists the public
+repositories of the `github` account.
+
+Then: empty `_data/publications_extra.yml` (set `overrides: []`), and run the workflow once from
+the **Actions** tab to replace the publications in `_data/scholar.yml` with yours.
+For the other pages, change your name and location in `_config.yml`, your own text in
+`index.md`, `_data/research.yml` and `contact.md`, and your photo in `assets/img/profile.jpg`.

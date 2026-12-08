@@ -1,0 +1,23 @@
+{%- comment -%}
+Builds the list of profile links from _data/links.yml, skipping empty values and "None".
+Sets: link_labels, link_urls, link_texts (arrays, same order). Used by profile_links.html and contact.md.
+{%- endcomment -%}
+{%- assign L = site.data.links -%}
+{%- assign link_labels = "" | split: "" -%}{%- assign link_urls = "" | split: "" -%}{%- assign link_texts = "" | split: "" -%}
+{%- assign keys = "orcid,google_scholar,scopus,github,linkedin,email" | split: "," -%}
+{%- assign names = "ORCID,Google Scholar,Scopus,GitHub,LinkedIn,Email" | split: "," -%}
+{%- for k in keys -%}
+  {%- assign v = L[k] -%}
+  {%- if k == "email" -%}{%- assign v = L.email | join: "," | split: "," | first -%}{%- endif -%}
+  {%- assign vs = v | append: "" | strip -%}
+  {%- assign vd = vs | downcase -%}
+  {%- if vs != "" and vd != "none" and vd != "null" -%}
+    {%- if k == "email" -%}{%- assign u = "mailto:" | append: vs -%}{%- assign t = vs -%}
+    {%- else -%}{%- assign u = vs -%}{%- assign t = vs | remove_first: "https://" | remove_first: "http://" | remove_first: "www." | split: "?" | first -%}
+      {%- if k == "google_scholar" or k == "scopus" -%}{%- assign t = "Profile" -%}{%- endif -%}
+    {%- endif -%}
+    {%- assign link_labels = link_labels | push: names[forloop.index0] -%}
+    {%- assign link_urls = link_urls | push: u -%}
+    {%- assign link_texts = link_texts | push: t -%}
+  {%- endif -%}
+{%- endfor -%}

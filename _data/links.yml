@@ -1,0 +1,25 @@
+# ---------------------------------------------------------------
+# Your profile links. Fill in your own values.
+# If you don't have one, write:  None   (that link is then hidden everywhere).
+# Order here = order on the website.
+# ---------------------------------------------------------------
+
+# ORCID: full link, e.g. https://orcid.org/0000-0000-0000-0000
+orcid: https://orcid.org/0000-0002-0627-9503
+
+# Google Scholar: full profile link. The Publications page is fetched ONLY from this profile.
+google_scholar: https://scholar.google.com/citations?user=Tr4-ZjwAAAAJ&hl=en
+
+# Scopus: full author profile link
+scopus: https://www.scopus.com/authid/detail.uri?authorId=57219629254
+
+# GitHub: full profile link. The "My Gits" page lists the public repositories of this account.
+github: https://github.com/mukkelian
+
+# LinkedIn: full profile link
+linkedin: https://linkedin.com/in/mukelian
+
+# Email: one address, or several as a list like below. The first one is used for the "Email" button.
+email:
+  - Sharma.MukeshKumar@protonmail.com
+  - msharma1@ph.iitr.ac.in

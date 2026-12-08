@@ -36,14 +36,12 @@
 
   <footer class="site-footer">
     <div class="wrap">
-      <span>© {{ site.time | date: "%Y" }} {{ site.author.name }}</span>
+      <span>© <span class="js-year">{{ site.time | date: "%Y" }}</span> {{ site.author.name }}</span>
       <span class="footer-links">
-        <a href="https://orcid.org/{{ site.author.orcid }}">ORCID</a>
-        <a href="https://scholar.google.com/citations?user={{ site.author.scholar }}">Google Scholar</a>
-        <a href="https://github.com/{{ site.author.github }}">GitHub</a>
-        <a href="https://linkedin.com/in/{{ site.author.linkedin }}">LinkedIn</a>
+        {% include profile_links.html %}
       </span>
     </div>
   </footer>
+  <script>document.querySelectorAll(".js-year").forEach(function (e) { e.textContent = new Date().getFullYear(); });</script>
 </body>
 </html>

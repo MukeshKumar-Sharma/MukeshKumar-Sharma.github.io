@@ -4,10 +4,10 @@ title: Publications
 permalink: /publications/
 ---
 {% assign s = site.data.scholar %}
+{% include link_items.html %}
 <p class="pill-links">
-  <a href="https://scholar.google.com/citations?user={{ site.author.scholar }}">Google Scholar profile</a>
-  <a href="https://orcid.org/{{ site.author.orcid }}">ORCID {{ site.author.orcid }}</a>
-</p>
+{% for l in link_labels %}{% if l == "Google Scholar" or l == "ORCID" or l == "Scopus" %}  <a href="{{ link_urls[forloop.index0] }}">{{ l }}{% if l == "ORCID" %} {{ link_texts[forloop.index0] | remove: "orcid.org/" }}{% else %} profile{% endif %}</a>
+{% endif %}{% endfor %}</p>
 
 <div class="card">
   <div class="metrics">

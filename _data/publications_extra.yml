@@ -28,3 +28,7 @@ additional: []
 #    venue: To be submitted
 #    year: 2026
 #    url: ""
+
+# exclude: hide a paper from the list. Give a piece of its title.
+exclude: []
+#  - Compton profile of ruthenium

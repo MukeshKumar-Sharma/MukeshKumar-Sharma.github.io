@@ -11,20 +11,15 @@ author:
   name: Dr. Mukesh Kumar Sharma
   photo: /assets/img/profile.jpg
   location: Munich, Germany
-  emails:
-    - Sharma.MukeshKumar@protonmail.com
-    - msharma1@ph.iitr.ac.in
-  github: mukkelian
-  linkedin: mukelian
-  orcid: 0000-0002-0627-9503
-  scholar: Tr4-ZjwAAAAJ
+  # Profile links (ORCID, Google Scholar, Scopus, GitHub, LinkedIn, Email)
+  # are set in _data/links.yml.
 
 # Menu, in order. Remove a line to hide a page from the menu.
 nav:
   - { title: About me, url: / }
   - { title: Publications, url: /publications/ }
   - { title: Research Activity, url: /research/ }
-  - { title: My Git, url: /git/ }
+  - { title: My Gits, url: /gits/ }
   - { title: Gallery, url: /gallery/ }
   - { title: Contact, url: /contact/ }
 

@@ -121,3 +121,5 @@ main { min-height: 70vh; padding-bottom: 3rem; }
 .contact-list { list-style: none; padding: 0; }
 .contact-list li { padding: .6rem 0; border-bottom: 1px solid var(--line); display: flex; gap: 1rem; }
 .contact-list .k { width: 130px; flex-shrink: 0; color: var(--muted); }
+.featured .card { border-color: var(--accent); }
+.repo .tags { margin: 0 0 .6rem; } .repo .tags li { font-size: .78rem; padding: 2px 8px; } .repo .repo-meta { flex-wrap: wrap; }

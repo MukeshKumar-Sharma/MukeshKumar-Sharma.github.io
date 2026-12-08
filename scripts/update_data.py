@@ -5,9 +5,11 @@ Writes:
   _data/scholar.yml  publications, citation metrics and citations per year
   _data/repos.yml    public GitHub repositories
 
-Publications come from Google Scholar. Google often blocks automated requests,
-so if Scholar fails the script falls back to OpenAlex (looked up by ORCID).
-If both fail, the existing file is left untouched, so the site never goes blank.
+Publications come ONLY from the Google Scholar profile set in _config.yml
+(google_scholar in _data/links.yml; each Scholar profile has a unique ID). Google sometimes blocks automated requests; when that happens
+the existing _data/scholar.yml is left untouched, so the site keeps the last
+correct list. There is deliberately no other source: databases such as OpenAlex
+mix in papers by other people with the same name.
 
 Run locally with:  python scripts/update_data.py
 """
@@ -24,10 +26,24 @@ from bs4 import BeautifulSoup
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "_data")
 CONFIG = yaml.safe_load(open(os.path.join(ROOT, "_config.yml"), encoding="utf-8"))
-AUTHOR = CONFIG["author"]
-SCHOLAR_ID = AUTHOR["scholar"]
-ORCID = AUTHOR["orcid"]
-GITHUB_USER = AUTHOR["github"]
+LINKS = yaml.safe_load(open(os.path.join(ROOT, "_data", "links.yml"), encoding="utf-8")) or {}
+def scholar_id(value):
+    """Accept a full Scholar profile link or a bare ID; return the ID."""
+    value = str(value or "").strip()
+    m = re.search(r"[?&]user=([^&#\s]+)", value)
+    sid = m.group(1) if m else value
+    if not re.fullmatch(r"[A-Za-z0-9_-]{12}", sid):
+        sys.exit(f"google_scholar in _data/links.yml is not a Google Scholar profile link or ID: {value!r}")
+    return sid
+
+
+def is_none(value):
+    return value is None or str(value).strip().lower() in ("", "none", "null")
+
+
+SCHOLAR_ID = None if is_none(LINKS.get("google_scholar")) else scholar_id(LINKS.get("google_scholar"))
+_gh = LINKS.get("github")
+GITHUB_USER = None if is_none(_gh) else str(_gh).rstrip("/").split("/")[-1]
 
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/124.0 Safari/537.36")
@@ -68,6 +84,9 @@ def fetch_scholar():
     if r.status_code != 200 or "gsc_rsb_st" not in r.text:
         raise RuntimeError(f"Scholar returned HTTP {r.status_code} (probably blocked)")
     soup = BeautifulSoup(r.text, "html.parser")
+    # Make sure this is the profile page of the configured ID and nothing else.
+    if not soup.select_one("#gsc_prf_in") or f"user={SCHOLAR_ID}" not in r.text:
+        raise RuntimeError("Page is not the configured Scholar profile; refusing to use it")
 
     cells = [c.get_text(strip=True) for c in soup.select("#gsc_rsb_st td.gsc_rsb_std")]
     nums = [int(c) if c.isdigit() else 0 for c in cells]
@@ -106,35 +125,6 @@ def fetch_scholar():
     return {"source": "Google Scholar", "metrics": metrics, "citations_per_year": per_year, "publications": pubs}
 
 
-# ---------------------------------------------------------------- OpenAlex fallback
-def fetch_openalex():
-    base = "https://api.openalex.org"
-    a = requests.get(f"{base}/authors/orcid:{ORCID}", timeout=30)
-    a.raise_for_status()
-    a = a.json()
-    stats = a.get("summary_stats", {})
-    metrics = {"citations": a.get("cited_by_count", 0), "h_index": stats.get("h_index", 0),
-               "i10_index": stats.get("i10_index", 0)}
-    per_year = sorted(({"year": c["year"], "count": c["cited_by_count"]} for c in a.get("counts_by_year", [])
-                       if c["cited_by_count"] or c["works_count"]), key=lambda x: x["year"])
-    w = requests.get(f"{base}/works", params={"filter": f"author.orcid:{ORCID}", "per-page": 200}, timeout=30)
-    w.raise_for_status()
-    pubs = []
-    for it in w.json().get("results", []):
-        src = ((it.get("primary_location") or {}).get("source") or {}).get("display_name") or ""
-        pubs.append({
-            "title": it.get("title") or "",
-            "authors": ", ".join(x["author"]["display_name"] for x in it.get("authorships", [])),
-            "venue": src,
-            "year": it.get("publication_year"),
-            "citations": it.get("cited_by_count", 0),
-            "url": it.get("doi") or "",
-        })
-    if not pubs:
-        raise RuntimeError("OpenAlex returned no works")
-    return {"source": "OpenAlex (ORCID)", "metrics": metrics, "citations_per_year": per_year, "publications": pubs}
-
-
 # ---------------------------------------------------------------- enrich + merge
 def enrich(data, previous):
     """Add DOI/arXiv links, keep links from the last run, apply manual extras."""
@@ -154,6 +144,9 @@ def enrich(data, previous):
         for p in data["publications"]:
             if key and key in norm(p["title"]):
                 p.update({k: v for k, v in fix.items() if k != "match"})
+    hide = [norm(t) for t in (extras.get("exclude") or []) if t]
+    data["publications"] = [p for p in data["publications"]
+                            if not any(h and h in norm(p["title"]) for h in hide)]
     have = {norm(p["title"]) for p in data["publications"]}
     for extra in extras.get("additional", []) or []:
         if norm(extra.get("title")) not in have:
@@ -165,28 +158,64 @@ def enrich(data, previous):
 
 
 def update_publications():
+    if not SCHOLAR_ID:
+        log("google_scholar is None in _data/links.yml; skipping publications")
+        return False
     previous = load_yaml("scholar.yml", {})
-    for name, fn in (("Google Scholar", fetch_scholar), ("OpenAlex", fetch_openalex)):
-        for attempt in range(2):
-            try:
-                data = fn()
-                log(f"{name}: {len(data['publications'])} publications")
-                break
-            except Exception as e:  # noqa: BLE001
-                log(f"{name} attempt {attempt + 1} failed: {e}")
-                time.sleep(5)
-        else:
-            continue
-        data = enrich(data, previous)
-        out = {"source": data["source"], "updated": dt.date.today().isoformat(), **data}
-        save_yaml("scholar.yml", out)
-        return True
-    log("All publication sources failed; keeping the existing _data/scholar.yml")
-    return False
+    for attempt in range(3):
+        try:
+            data = fetch_scholar()
+            log(f"Google Scholar: {len(data['publications'])} publications")
+            break
+        except Exception as e:  # noqa: BLE001
+            log(f"Google Scholar attempt {attempt + 1} failed: {e}")
+            time.sleep(10)
+    else:
+        log("Google Scholar unavailable; keeping the existing _data/scholar.yml")
+        return False
+    data = enrich(data, previous)
+    out = {"source": data["source"], "updated": dt.date.today().isoformat(), **data}
+    save_yaml("scholar.yml", out)
+    return True
 
 
 # ---------------------------------------------------------------- GitHub repos
+PINNED_QUERY = """
+query($login: String!) {
+  repositoryOwner(login: $login) {
+    ... on ProfileItemsOwner {
+      pinnedItems(first: 6, types: REPOSITORY) {
+        nodes { ... on Repository { name } }
+      }
+    }
+  }
+}"""
+
+
+def fetch_pinned(headers):
+    """Names of the repositories pinned on the GitHub profile (needs a token)."""
+    if "Authorization" not in headers:
+        return []
+    try:
+        r = requests.post("https://api.github.com/graphql", headers=headers, timeout=30,
+                          json={"query": PINNED_QUERY, "variables": {"login": GITHUB_USER}})
+        r.raise_for_status()
+        owner = (r.json().get("data") or {}).get("repositoryOwner") or {}
+        return [n["name"] for n in (owner.get("pinnedItems") or {}).get("nodes", []) if n]
+    except Exception as e:  # noqa: BLE001
+        log(f"Could not read pinned repositories: {e}")
+        return []
+
+
 def update_repos():
+    """List public repositories of the GitHub account in _data/links.yml.
+
+    Featured = repositories pinned on the GitHub profile; if none are pinned,
+    the most-starred repository is featured.
+    """
+    if not GITHUB_USER:
+        log("github is None in _data/links.yml; skipping repositories")
+        return False
     headers = {"Accept": "application/vnd.github+json"}
     if os.environ.get("GITHUB_TOKEN"):
         headers["Authorization"] = f"Bearer {os.environ['GITHUB_TOKEN']}"
@@ -205,13 +234,18 @@ def update_repos():
         repos.append({
             "name": x["name"], "description": x.get("description") or "", "url": x["html_url"],
             "homepage": x.get("homepage") or "", "language": x.get("language") or "",
+            "topics": x.get("topics") or [],
             "stars": x["stargazers_count"], "forks": x["forks_count"],
             "updated": (x.get("pushed_at") or "")[:10],
         })
     repos.sort(key=lambda x: (-x["stars"], x["name"].lower()))
-    save_yaml("repos.yml", {"updated": dt.date.today().isoformat(), "repos": repos},
+    pinned = fetch_pinned(headers)
+    by_name = {x["name"]: x for x in repos}
+    featured = [by_name[n] for n in pinned if n in by_name] or repos[:1]
+    save_yaml("repos.yml", {"updated": dt.date.today().isoformat(), "user": GITHUB_USER,
+                            "featured": featured, "repos": repos},
               header="# AUTO-GENERATED by scripts/update_data.py from the GitHub API.\n"
-                     "# To hide a repository, add its name to _data/repos_hidden.yml.\n")
+                     "# Do not edit by hand. To hide a repository, add its name to _data/repos_hidden.yml.\n")
     return True
 
 
